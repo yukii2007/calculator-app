@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <title>1000万円貯金ノート｜家計簿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="1000万円貯金ノート">
+      <span class="brand-mark">¥</span>
+      <span><strong>1000万円貯金ノート</strong><small>MY SAVINGS JOURNAL</small></span>
+    </a>
+    <button id="exportBtn" class="button button-light" type="button">CSVを書き出す</button>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR MONEY, YOUR FUTURE</p>
+        <h1>少しずつ、着実に。<br><em>1,000万円</em>への家計簿。</h1>
+        <p class="intro-copy">毎日の記録を、未来の安心につなげよう。</p>
+      </div>
+      <div class="goal-stamp"><span>MY GOAL</span><strong>¥10,000,000</strong><small>貯金目標</small></div>
+    </section>
+
+    <section class="summary-grid" aria-label="貯金の状況">
+      <article class="summary-card main-card">
+        <div class="card-heading"><span>現在の貯金額</span><span class="tiny-dot"></span></div>
+        <p class="big-number" id="currentSavings">¥0</p>
+        <div class="progress-track"><div id="goalProgress" class="progress-fill"></div></div>
+        <div class="progress-meta"><strong id="goalPercent">0%</strong><span id="remaining">あと ¥10,000,000</span></div>
+      </article>
+      <article class="summary-card">
+        <span class="card-label">今月の収入</span>
+        <strong class="metric income" id="monthIncome">¥0</strong>
+        <span class="metric-note">今月の収入合計</span>
+      </article>
+      <article class="summary-card">
+        <span class="card-label">今月の支出</span>
+        <strong class="metric expense" id="monthExpense">¥0</strong>
+        <span class="metric-note">今月の支出合計</span>
+      </article>
+      <article class="summary-card">
+        <span class="card-label">今月の収支</span>
+        <strong class="metric" id="monthBalance">¥0</strong>
+        <span class="metric-note">収入 − 支出</span>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel entry-panel">
+        <div class="section-title"><div><p class="eyebrow">DAILY RECORD</p><h2>家計を記録する</h2></div><span class="section-icon">＋</span></div>
+        <form id="entryForm">
+          <div class="field">
+            <label>種類</label>
+            <div class="segmented">
+              <label><input type="radio" name="type" value="expense" checked><span>支出</span></label>
+              <label><input type="radio" name="type" value="income"><span>収入</span></label>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="date">日付</label><input id="date" name="date" type="date" required></div>
+            <div class="field"><label for="amount">金額（円）</label><input id="amount" name="amount" type="number" min="1" step="1" placeholder="例：2500" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="category">費目</label><select id="category" name="category"></select></div>
+            <div class="field"><label for="memo">メモ（任意）</label><input id="memo" name="memo" type="text" maxlength="60" placeholder="例：スーパーで買い物"></div>
+          </div>
+          <button class="button button-primary submit-button" type="submit">記録を追加する <span>→</span></button>
+          <p class="form-hint" id="formHint" aria-live="polite">入力した内容はこの端末のブラウザに保存されます。</p>
+        </form>
+      </section>
+
+      <section class="panel settings-panel">
+        <div class="section-title"><div><p class="eyebrow">MY PLAN</p><h2>貯金プラン</h2></div><span class="section-icon">◎</span></div>
+        <div class="field">
+          <label for="openingSavings">現在の貯金額（スタート時点）</label>
+          <div class="input-suffix"><input id="openingSavings" type="number" min="0" step="1" placeholder="例：2500000"><span>円</span></div>
+        </div>
+        <div class="field">
+          <label for="monthlyBudget">今月の支出予算</label>
+          <div class="input-suffix"><input id="monthlyBudget" type="number" min="0" step="1" placeholder="例：200000"><span>円</span></div>
+        </div>
+        <button id="saveSettings" class="button button-outline" type="button">設定を保存</button>
+        <div class="budget-block">
+          <div class="budget-heading"><span>今月の予算残り</span><strong id="budgetRemaining">未設定</strong></div>
+          <div class="progress-track budget-track"><div id="budgetProgress" class="budget-fill"></div></div>
+          <p id="budgetCaption" class="metric-note">支出予算を設定すると、残り金額を確認できます。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel history-panel">
+      <div class="section-title history-heading">
+        <div><p class="eyebrow">TRANSACTION HISTORY</p><h2>入出金の記録</h2></div>
+        <div class="month-filter"><label for="monthFilter">表示月</label><input id="monthFilter" type="month"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>日付</th><th>内容</th><th>費目</th><th class="align-right">金額</th><th></th></tr></thead>
+          <tbody id="transactionRows"><tr><td colspan="5" class="empty-state">まだ記録がありません。最初の入出金を登録してみましょう。</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel trend-panel">
+      <div class="section-title"><div><p class="eyebrow">SAVINGS TREND</p><h2>毎月の収支</h2></div><span class="metric-note">直近6か月</span></div>
+      <div id="monthlyChart" class="chart" aria-label="直近6か月の収支グラフ"></div>
+    </section>
+
+    <footer><p>1000万円貯金ノート <span>·</span> 今日の小さな積み重ねを、未来の大きな安心に。</p><p class="privacy-note">記録データはこのブラウザ内に保存されます。端末・ブラウザの変更やデータ削除に備えて、定期的にCSVを書き出してください。</p></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
